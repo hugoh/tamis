@@ -19,17 +19,10 @@ typos = "1.52.2"
 shellcheck = "0.11.0"
 "aqua:anordal/shellharden" = "4.3.2"
 shfmt = "3.14.1"
-<<<<<<< before updating
-tombi = "1.10.0"
-"github:owenlamont/ryl" = "0.29.0"
-"npm:jscpd" = "5.4.3"
-"github:minikin/cargo-crap" = "0.9.0"
-=======
 tombi = "1.11.3"
 "github:owenlamont/ryl" = "0.30.0"
 "npm:jscpd" = "5.4.3"
 "github:minikin/cargo-crap" = "0.10.0"
->>>>>>> after updating
 
 [env]
 COVEROUT = "target/lcov.info"

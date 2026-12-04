@@ -32,7 +32,7 @@ env:
 
 jobs:
   hk:
-    uses: hugoh/rust-tools/.github/workflows/rust-hk.yml@12504367a54688308677cf04603db3cc3a0cf95b # v0.5.1
+    uses: hugoh/rust-tools/.github/workflows/rust-hk.yml@88aa9bf4a4a42ea43ee4fe41e9d73c10f43330cf # v0.6.1
     permissions:
       contents: read
       packages: read
@@ -41,7 +41,7 @@ jobs:
       prebuild: true
 
   test:
-    uses: hugoh/rust-tools/.github/workflows/rust-test.yml@12504367a54688308677cf04603db3cc3a0cf95b # v0.5.1
+    uses: hugoh/rust-tools/.github/workflows/rust-test.yml@88aa9bf4a4a42ea43ee4fe41e9d73c10f43330cf # v0.6.1
     permissions:
       actions: read
       contents: read
@@ -60,7 +60,7 @@ jobs:
       # The runner's own Chrome: no browser download.
       TAMIS_E2E_CHANNEL: chrome
     steps:
-      - uses: hugoh/gh-workflows/setup@1990006622d3176e00fbf0d3d0b40723cfe8dbeb # v1.40.28
+      - uses: hugoh/gh-workflows/setup@eabb1f23fe754eb90ef3b7fb9c94efcb97560541 # v1.42.1
         with:
           fetch-depth: "1"
       - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
@@ -99,7 +99,7 @@ jobs:
         run: |
           echo "::error::Manual bump_type dispatch must run on main (got ${GITHUB_REF})"
           exit 1
-      - uses: hugoh/gh-workflows/setup@1990006622d3176e00fbf0d3d0b40723cfe8dbeb # v1.40.28
+      - uses: hugoh/gh-workflows/setup@eabb1f23fe754eb90ef3b7fb9c94efcb97560541 # v1.42.1
         with:
           fetch-depth: "0"
       - name: Plan the release
@@ -131,14 +131,14 @@ jobs:
     env:
       MISE_ENV: package
     steps:
-      - uses: hugoh/gh-workflows/setup@1990006622d3176e00fbf0d3d0b40723cfe8dbeb # v1.40.28
+      - uses: hugoh/gh-workflows/setup@eabb1f23fe754eb90ef3b7fb9c94efcb97560541 # v1.42.1
         with:
           fetch-depth: "0"
       - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
         with:
           cache-shared-key: lint
           cache-save-if: "false"
-      - uses: hugoh/rust-tools/.github/actions/apply-tag@12504367a54688308677cf04603db3cc3a0cf95b # v0.5.1
+      - uses: hugoh/rust-tools/.github/actions/apply-tag@88aa9bf4a4a42ea43ee4fe41e9d73c10f43330cf # v0.6.1
         with:
           tag: ${{ needs.plan.outputs.tag }}
       - name: Preflight
@@ -165,13 +165,13 @@ jobs:
       group: release
       cancel-in-progress: false
     steps:
-      - uses: hugoh/gh-workflows/setup@1990006622d3176e00fbf0d3d0b40723cfe8dbeb # v1.40.28
+      - uses: hugoh/gh-workflows/setup@eabb1f23fe754eb90ef3b7fb9c94efcb97560541 # v1.42.1
         with:
           fetch-depth: "0"
       - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
         with:
           cache: "false"
-      - uses: hugoh/rust-tools/.github/actions/apply-tag@12504367a54688308677cf04603db3cc3a0cf95b # v0.5.1
+      - uses: hugoh/rust-tools/.github/actions/apply-tag@88aa9bf4a4a42ea43ee4fe41e9d73c10f43330cf # v0.6.1
         with:
           tag: ${{ needs.plan.outputs.tag }}
       - name: Validate release
@@ -211,7 +211,7 @@ jobs:
     env:
       MISE_ENV: release,package
     steps:
-      - uses: hugoh/gh-workflows/setup@1990006622d3176e00fbf0d3d0b40723cfe8dbeb # v1.40.28
+      - uses: hugoh/gh-workflows/setup@eabb1f23fe754eb90ef3b7fb9c94efcb97560541 # v1.42.1
         with:
           fetch-depth: "0"
       - name: Check out the release tag
@@ -262,7 +262,7 @@ jobs:
       group: release-publish
       cancel-in-progress: false
     steps:
-      - uses: hugoh/gh-workflows/setup@1990006622d3176e00fbf0d3d0b40723cfe8dbeb # v1.40.28
+      - uses: hugoh/gh-workflows/setup@eabb1f23fe754eb90ef3b7fb9c94efcb97560541 # v1.42.1
         with:
           fetch-depth: "0"
       - name: Check out the release tag
@@ -298,7 +298,7 @@ jobs:
       # releases behind, so prune explicitly.
       - name: Prune old Cloudsmith packages
         if: ${{ !contains(needs.tag.outputs.tag, '-') }}
-        uses: hugoh/rust-tools/.github/actions/prune-cloudsmith@6cd7dce2e2b351e5da954aae305b183c2a126ac8 # v0.6.0
+        uses: hugoh/rust-tools/.github/actions/prune-cloudsmith@88aa9bf4a4a42ea43ee4fe41e9d73c10f43330cf # v0.6.1
         with:
           api-key: ${{ secrets.CLOUDSMITH_API_KEY }}
       - name: Merge Homebrew tap PR

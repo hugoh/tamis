@@ -280,8 +280,10 @@ pairs.
    ```
 
    A token never seen has `p = 0.5`.
+
 2. **Selection.** Tokens with `p` within 0.1 of 0.5 are ignored. Of the rest,
    the 150 furthest from 0.5 are kept; these are the clues.
+
 3. **Combination.** With `p₁ … pₖ` the clues, Fisher's method turns the
    products of the `pᵢ` and of the `1 − pᵢ` into two chi-square tail
    probabilities, one for spam (`S`) and one for good (`H`). The score is

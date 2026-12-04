@@ -22,13 +22,13 @@ use crate::store::{self, Decision, DecisionQuery, DecisionSort};
 use crate::{health, rules};
 
 pub(super) fn local_time(at: Timestamp) -> String {
-    at.to_zoned(TimeZone::system())
+    at.to_zoned_datetime(TimeZone::system())
         .strftime("%Y-%m-%d %H:%M")
         .to_string()
 }
 
 pub(super) fn local_clock(at: Timestamp) -> String {
-    at.to_zoned(TimeZone::system())
+    at.to_zoned_datetime(TimeZone::system())
         .strftime("%H:%M:%S")
         .to_string()
 }

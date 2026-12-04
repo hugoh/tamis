@@ -37,7 +37,7 @@ pub(super) fn palette(app: &App) -> Result<Palette> {
 
 /// A time the way a local CLI shows it.
 pub(super) fn local(at: Timestamp) -> String {
-    at.to_zoned(TimeZone::system())
+    at.to_zoned_datetime(TimeZone::system())
         .strftime("%Y-%m-%d %H:%M:%S")
         .to_string()
 }

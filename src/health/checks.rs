@@ -289,7 +289,7 @@ pub(super) fn journal(stats: &Stats, retention: Duration, zone: &TimeZone) -> Ch
     } else {
         format!("kept {} days", retention.as_secs() / 86_400)
     };
-    let since = oldest.to_zoned(zone.clone()).strftime("%Y-%m-%d");
+    let since = oldest.to_zoned_datetime(zone.clone()).strftime("%Y-%m-%d");
     Check::new(
         name::JOURNAL,
         Status::Ok,

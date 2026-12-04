@@ -60,13 +60,19 @@ pub(super) fn check(info: &DaemonInfo, now: Timestamp, zone: &TimeZone) -> Check
     let clock = |at: Option<Timestamp>| {
         at.map_or_else(
             || "?".to_owned(),
-            |at| at.to_zoned_datetime(zone.clone()).strftime("%H:%M:%S").to_string(),
+            |at| {
+                at.to_zoned_datetime(zone.clone())
+                    .strftime("%H:%M:%S")
+                    .to_string()
+            },
         )
     };
     let since_updated = Duration::from_secs(now.duration_since(updated).as_secs().unsigned_abs());
 
     if now > due.checked_add(QUIET_GRACE).unwrap_or(due) {
-        let stamp = updated.to_zoned_datetime(zone.clone()).strftime("%Y-%m-%d %H:%M:%S");
+        let stamp = updated
+            .to_zoned_datetime(zone.clone())
+            .strftime("%Y-%m-%d %H:%M:%S");
         return Check::new(
             name::DAEMON,
             Status::Warn,

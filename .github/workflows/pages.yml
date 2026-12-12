@@ -45,7 +45,7 @@ jobs:
               - mise-tasks/site/**
               - .github/workflows/pages.yml
       - if: github.event_name != 'pull_request' || steps.filter.outputs.site == 'true'
-        uses: hugoh/gh-workflows/setup@c6a9f362abf84c3409b0736b31f1880581fcc130 # v1.42.2
+        uses: hugoh/gh-workflows/setup@ebb9b6b027f2eb51200d461479b89325b88fe560 # v1.43.1
         with:
           fetch-depth: "1"
           extra-cache-key-cmd: cat site-docs/package-lock.json

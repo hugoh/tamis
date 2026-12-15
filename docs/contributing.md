@@ -135,7 +135,7 @@ build starves the timing sensitive Dovecot tests, and after it the build adds
 to the job's time.
 
 These tests cover flows. For how a page looks or feels, start the interface over sample data and use it in a browser:
-[looking at the web interface](../contributing/#looking-at-the-web-interface).
+[looking at the web interface](contributing.md#looking-at-the-web-interface).
 
 ### Coverage
 
@@ -150,4 +150,4 @@ failure, but a function that has got complicated and untested is worth a test.
 
 Whether a change makes the filter better or worse is not a pass or fail test.
 `tamis-eval` measures that on mail you label: see
-[Evaluating the filter](../how-it-works/evaluation/).
+[Evaluating the filter](how-it-works/evaluation.md).

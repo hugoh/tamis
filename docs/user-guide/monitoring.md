@@ -14,7 +14,7 @@ fail_after = 3                                         # passes that fail in a r
 
 `tamis monitor` works out the period and grace time to give the checks, and how
 soon each kind of trouble alerts; `tamis monitor test` sends a ping to see that
-the URLs work. [docs/monitoring.md](../../user-guide/monitoring/) has the details.
+the URLs work. [docs/monitoring.md](monitoring.md) has the details.
 
 `tamis run` can report to a dead-man's-switch service such as
 [healthchecks.io](https://healthchecks.io), which alerts you when the pings stop
@@ -104,4 +104,4 @@ whether the service took it, so a mistyped URL is found before it matters.
 The monitoring settings, like the web interface's, are read when `tamis run`
 starts: restart it after editing them. A SIGHUP reloads `poll_interval` and the
 rest of the policy, but not `[monitor]` (see
-[Running as a service](../running-as-a-service/)).
+[Running as a service](running-as-a-service.md)).

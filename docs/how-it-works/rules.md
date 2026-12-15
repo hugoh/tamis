@@ -10,7 +10,7 @@ unsure about.
 
 Sieve ([RFC 5228](https://www.rfc-editor.org/rfc/rfc5228)) is the standard
 language for mail filtering. Servers such as Dovecot, Cyrus, Stalwart and
-Fastmail run it at delivery. iCloud doesn't (see [design.md](../../how-it-works/design/)), so
+Fastmail run it at delivery. iCloud doesn't (see [design.md](design.md)), so
 tamis runs the script itself, client-side, over IMAP. Because the rules are
 plain Sieve, they move to a server-side filter unchanged if the provider
 changes.

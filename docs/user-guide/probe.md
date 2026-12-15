@@ -4,7 +4,7 @@ title: Probe a server
 
 `tamis probe` checks which IMAP features a server actually supports, so the
 sync strategy can be chosen from evidence rather than advertised
-capabilities. [docs/imap.md](../../how-it-works/imap/) describes how tamis uses the server. It asks for the password (for iCloud, an app-specific one), or
+capabilities. [docs/imap.md](../how-it-works/imap.md) describes how tamis uses the server. It asks for the password (for iCloud, an app-specific one), or
 reads it from `$TAMIS_PASSWORD` or stdin.
 
 ```sh
@@ -16,7 +16,7 @@ tamis probe --host imap.mail.me.com --user you@icloud.com   # any other account
 `--host`, `--user` and `--port` default to the configured account, and its
 `password_command` applies when you probe it. The read-only report includes the
 mailbox's folder list, which is where to check the exact folder names your
-[filing rules](../../user-guide/filing-rules/) use.
+[filing rules](filing-rules.md) use.
 
 Read-only mode logs in, lists capabilities and folders, and examines the
 inbox without changing anything. `--write` creates two top-level scratch

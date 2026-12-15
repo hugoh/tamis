@@ -21,8 +21,11 @@
       "semanticCommitType": "chore"
     },
     {
-      "description": "The docs site does not ship in the binary, so its runtime dependencies must not count as fix and cut a patch release",
-      "matchFileNames": ["site-docs/package.json"],
+      "description": "The docs site does not ship in the binary, so its tools must not count as fix and cut a patch release. Must stay below the web dependencies rule",
+      "matchFileNames": [".config/mise/conf.d/web.toml"],
+      "matchDepNames": ["npm:pagefind", "uv"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "docs site tools",
       "semanticCommitType": "chore"
     }
   ]

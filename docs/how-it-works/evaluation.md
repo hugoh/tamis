@@ -75,7 +75,7 @@ tokenizer as it was then:
   recipient improved the ranking in every run, by about 15% together. 36% of
   the spam went to an address not seen in recent good mail, against 0.7% of
   the good mail. These are now in the tokenizer (see Recipients in
-  [`engine.md`](../../how-it-works/engine/)), and the `- recipient tokens` variant shows what
+  [`engine.md`](engine.md)), and the `- recipient tokens` variant shows what
   they contribute.
 
 On a later run (609 Junk messages against 2,500 Archive messages), each

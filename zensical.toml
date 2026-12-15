@@ -1,0 +1,62 @@
+# The documentation under /docs/ of the site; built by `mise run site:docs`.
+[project]
+site_name = "tamis"
+site_description = "A spam filter and Sieve mail sorter for remote mailboxes."
+site_url = "https://tamis.larve.net/docs/"
+repo_url = "https://github.com/hugoh/tamis"
+repo_name = "hugoh/tamis"
+edit_uri = "edit/main/docs/"
+docs_dir = "docs"
+site_dir = "target/site/docs"
+extra_css = ["stylesheets/theme.css"]
+nav = [
+  { "← tamis home" = "https://tamis.larve.net/" },
+  "index.md",
+  "install.md",
+  "quick-start.md",
+  { "User guide" = [
+    "user-guide/filing-rules.md",
+    "user-guide/web-interface.md",
+    "user-guide/passwords.md",
+    "user-guide/running-as-a-service.md",
+    "user-guide/monitoring.md",
+    "user-guide/probe.md",
+  ] },
+  { "Reference" = [
+    "reference/where-tamis-keeps-things.md",
+    "reference/sieve-extensions.md",
+  ] },
+  { "How it works" = [
+    "how-it-works/engine.md",
+    "how-it-works/rules.md",
+    "how-it-works/imap.md",
+    "how-it-works/evaluation.md",
+    "how-it-works/design.md",
+  ] },
+  "contributing.md",
+]
+
+[project.theme]
+favicon = "favicon.svg"
+features = [
+  "content.action.edit",
+  "content.code.copy",
+  "navigation.sections",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"

@@ -21,8 +21,6 @@ eval-data/
 !tests/fixtures/golden/state.db
 
 # Built by mise run site (into target/site, which /target covers).
-/site-docs/node_modules/
-/site-docs/dist/
-/site-docs/.astro/
+/.cache/
 docs/reference/sieve-extensions.md
 crap-baseline.json

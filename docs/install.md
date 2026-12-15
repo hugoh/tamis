@@ -56,7 +56,7 @@ The deb and the rpm hold the same files:
 
 Installing writes no configuration and no password, and starts nothing. To
 finish, follow
-[Running as a service](../user-guide/running-as-a-service/#from-the-deb-or-rpm-package).
+[Running as a service](user-guide/running-as-a-service.md#from-the-deb-or-rpm-package).
 Upgrading restarts the service if it is running, and removing the package stops
 it; your configuration under `/etc/tamis` and the state under `/var/lib/tamis`
 are left alone.
@@ -67,7 +67,7 @@ are left alone.
 mise use -g github:hugoh/tamis
 ```
 
-See [INSTALL.md](../install/) for installation instructions.
+See [INSTALL.md](install.md) for installation instructions.
 
 ## Cargo
 
@@ -93,4 +93,4 @@ mise run build
 A plain `cargo build --release` of a checkout also works, but run
 `mise run web:vendor` first:
 without the files it embeds, the web interface refuses to start; see
-[Development](../contributing/).
+[Development](contributing.md).

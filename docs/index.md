@@ -22,10 +22,10 @@ training folders, corrections learnt from your own moves, Sieve rules that file
 good mail into folders, and a shadow mode that only records what it would do.
 It starts in shadow mode.
 
-- [`docs/engine.md`](how-it-works/engine/): how mail is processed today.
-- [`docs/rules.md`](how-it-works/rules/): filing good mail into folders with Sieve.
-- [`docs/monitoring.md`](user-guide/monitoring/): getting alerted when tamis stops working.
-- [`docs/design.md`](how-it-works/design/): where it is heading.
+- [`docs/engine.md`](how-it-works/engine.md): how mail is processed today.
+- [`docs/rules.md`](how-it-works/rules.md): filing good mail into folders with Sieve.
+- [`docs/monitoring.md`](user-guide/monitoring.md): getting alerted when tamis stops working.
+- [`docs/design.md`](how-it-works/design.md): where it is heading.
 
 ## License
 

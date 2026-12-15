@@ -3,7 +3,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: [site/**, site-docs/**, docs/**, templates/**, src/web/**, web/static/**, mise-tasks/site/**, .github/workflows/pages.yml]
+    paths: [site/**, zensical.toml, .config/mise/conf.d/web.toml, docs/**, templates/**, src/web/**, web/static/**, mise-tasks/site/**, .github/workflows/pages.yml]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -37,7 +37,8 @@ jobs:
           filters: |
             site:
               - site/**
-              - site-docs/**
+              - zensical.toml
+              - .config/mise/conf.d/web.toml
               - docs/**
               - templates/**
               - src/web/**
@@ -48,8 +49,6 @@ jobs:
         uses: hugoh/gh-workflows/setup@ebb9b6b027f2eb51200d461479b89325b88fe560 # v1.43.1
         with:
           fetch-depth: "1"
-          extra-cache-key-cmd: cat site-docs/package-lock.json
-          extra-cache-paths: ~/.npm
       - if: github.event_name != 'pull_request' || steps.filter.outputs.site == 'true'
         uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
         with:

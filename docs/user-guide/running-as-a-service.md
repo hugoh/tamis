@@ -72,7 +72,7 @@ configuring it is harmless. It carries no password: you add that in a drop-in
 ## From the deb or rpm package
 
 The same steps are in `/usr/share/doc/tamis/README.systemd.md`; see
-[Install](../../install/#what-the-packages-install) for what the package puts
+[Install](../install.md#what-the-packages-install) for what the package puts
 where.
 
 1. Write the configuration as root, then let the `tamis` user read it and
@@ -103,7 +103,7 @@ where.
 
    `/etc/tamis/password` is a file only root can read (mode 0400); systemd hands its
    contents to tamis through `$CREDENTIALS_DIRECTORY`. For an encrypted
-   credential, create it as described in [Passwords](../passwords/) and use
+   credential, create it as described in [Passwords](passwords.md) and use
    `LoadCredentialEncrypted=password:/etc/credstore.encrypted/tamis` instead.
    `account.password_command` in the configuration (it runs inside the sandbox,
    so a command that needs more, such as a D-Bus or hardware token, needs the
@@ -188,4 +188,4 @@ carries its priority and no timestamp of its own, so
 `journalctl -u tamis -p warning` shows just the warnings and errors, such as a
 rule naming a folder that doesn't exist.
 
-To be told when tamis stops working, see [Monitoring](../monitoring/).
+To be told when tamis stops working, see [Monitoring](monitoring.md).

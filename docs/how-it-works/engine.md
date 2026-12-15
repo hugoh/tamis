@@ -4,8 +4,8 @@ title: Engine
 
 How tamis processes mail: it judges each new message (spam, good or
 uncertain), moves spam to Junk, rescues good mail from Junk, and can file good
-mail into folders with [Sieve rules](../../how-it-works/rules/). This describes what the code in
-[`src/engine`](https://github.com/hugoh/tamis/tree/main/src/engine) does today; [`design.md`](../../how-it-works/design/)
+mail into folders with [Sieve rules](rules.md). This describes what the code in
+[`src/engine`](https://github.com/hugoh/tamis/tree/main/src/engine) does today; [`design.md`](design.md)
 covers where it is heading.
 
 ## Components
@@ -30,11 +30,11 @@ flowchart LR
 
 | Package | Role |
 |---|---|
-| `mail` | IMAP operations: folder state, UID search, peeked fetch, move, keywords, IDLE watching (see [imap.md](../../how-it-works/imap/)) |
-| `classify` | Turns a message into tokens and scores them (SpamBayes-style chi-square, see [Tokens and scoring](../../how-it-works/engine/#tokens-and-scoring)) |
+| `mail` | IMAP operations: folder state, UID search, peeked fetch, move, keywords, IDLE watching (see [imap.md](imap.md)) |
+| `classify` | Turns a message into tokens and scores them (SpamBayes-style chi-square, see [Tokens and scoring](engine.md#tokens-and-scoring)) |
 | `auth` | Decides whether the provider authenticated the `From` domain |
 | `store` | Token counts, trained messages, whitelist, folder cursors and mod-sequences, decision journal |
-| `rules` | Runs the user's Sieve script on a message and names the folder to file it in (see [rules.md](../../how-it-works/rules/)) |
+| `rules` | Runs the user's Sieve script on a message and names the folder to file it in (see [rules.md](rules.md)) |
 | `engine` | Runs passes: trains, judges, files and records |
 
 ## A pass
@@ -46,7 +46,7 @@ IDLE connection, kept across passes, so a junk mark set in another client is
 learnt straight away and a quiet mailbox costs no logins. A folder whose
 connection fails is retried with a growing wait; one whose server can't IDLE is
 given up on, and the poll covers it. Everything else (training folders, Sent, Junk, including marks
-set in Junk) is still only looked at on a pass. [imap.md](../../how-it-works/imap/) lists the
+set in Junk) is still only looked at on a pass. [imap.md](imap.md) lists the
 commands behind each step.
 
 ```mermaid
@@ -86,7 +86,7 @@ A dropped connection is different: the connection is gone for the rest of the
 pass too, so it fails the pass, which is retried after a wait that grows from
 the poll interval while passes keep failing. How the passes are going is saved
 in the state database for `tamis doctor` to show; see
-[imap.md](../../how-it-works/imap/).
+[imap.md](imap.md).
 
 Training folders are processed in both modes. Dropping a message into one is
 an explicit request, not a judgement tamis makes on its own. The same goes for
@@ -179,7 +179,7 @@ address alone.
 
 **Scoring.** `classify` turns the message into tokens and combines the most
 decisive ones into a score from 0 (good) to 1 (spam). [Tokens and
-scoring](../../how-it-works/engine/#tokens-and-scoring) says how.
+scoring](engine.md#tokens-and-scoring) says how.
 
 **Recipients.** Mail to an address you don't normally get mail on is a strong
 sign of spam (BCC blasts, relays, a stranger's address). Besides the `to:`
@@ -249,18 +249,18 @@ The words are made like this:
 **Display name.** `name:` tokens let the filter learn what a sender calls
 itself, which phishing sent through a real service imitates while its
 authenticated domain is the sender's own (see
-[Impersonation](../../how-it-works/engine/#judging-a-message)). On the author's
+[Impersonation](engine.md#judging-a-message)). On the author's
 mailbox they lowered the evaluation loss in 10 of 10 runs, by about 0.1
 points, and left good mail unaffected. They don't stop a campaign by
 themselves: the lures there scored low because their bodies read like
 receipts. Adding tokens leaves the existing ones alone, so the
-[tokenizer version](../../how-it-works/engine/#tokenizer-version) is not
+[tokenizer version](engine.md#tokenizer-version) is not
 bumped. Messages learnt before carry no `name:` tokens; the model picks them
 up from new mail, or from `tamis bootstrap --refresh`.
 
 Other headers (`Received`, `Message-ID`, `Reply-To`, `X-Mailer`, `List-*`) and
 the structure of the message are not tokenized. `Authentication-Results` only
-feeds [sender verification](../../how-it-works/engine/#judging-a-message).
+feeds [sender verification](engine.md#judging-a-message).
 
 ### Scoring
 
@@ -294,7 +294,7 @@ message with no clues scores exactly 0.5.
 
 The verdict compares the score to `policy.spam_threshold` (default 0.9) and
 `policy.good_threshold` (default 0.2); in between is uncertain, as drawn in
-[Judging a message](../../how-it-works/engine/#judging-a-message).
+[Judging a message](engine.md#judging-a-message).
 
 ### Tokenizer version
 
@@ -308,7 +308,7 @@ When the stored version is not today's, `tamis run` logs a warning on its first
 pass, and `tamis doctor` and the web Health page show a warning on the
 "tokenizer" check. Mail still gets scored, but old and new tokens don't meet.
 `tamis bootstrap --refresh` learns the mail again with today's tokenizer
-(see [Bootstrap](../../how-it-works/engine/#bootstrap)) and records today's version once it is done. A
+(see [Bootstrap](engine.md#bootstrap)) and records today's version once it is done. A
 bootstrap without `--refresh` leaves the version alone, and so does every
 message learnt along the way. Version 2 is the Unicode word rules and the pairs
 for Chinese, Japanese and Thai.
@@ -318,7 +318,7 @@ somewhere else (a correction, a message in a training folder since emptied)
 keeps its old tokens, so name every folder you trained from with `-s` and `-g`.
 
 Measure a change to the tokenizer with `tamis-eval` first (see
-[evaluation](../../how-it-works/evaluation/)), and raise the version when it
+[evaluation](evaluation.md)), and raise the version when it
 alters the tokens of existing mail.
 
 ## Actions
@@ -536,7 +536,7 @@ stateDiagram-v2
     TrainGood --> Inbox: trained as good
 ```
 
-Mail a rule filed carries `$TamisSorted`; see [rules.md](../../how-it-works/rules/) for why it
+Mail a rule filed carries `$TamisSorted`; see [rules.md](rules.md) for why it
 isn't `$TamisFiled` and what is not undoable.
 
 ## Bootstrap
@@ -558,7 +558,7 @@ depends on which addresses good mail has gone to.
 `--refresh` learns mail that was already learnt again: each message is
 untrained, then trained with today's tokens, under its folder's label. That
 brings what was learnt before up to date after the tokenizer changes, and
-records the [tokenizer version](../../how-it-works/engine/#tokenizer-version) the counts now have.
+records the [tokenizer version](engine.md#tokenizer-version) the counts now have.
 It leaves the whitelist and the watch positions alone (unless `--sent` is
 named), and counts as "Refreshed" the messages that had been learnt. Mail
 learnt from a folder it has since left, or through a training folder, isn't

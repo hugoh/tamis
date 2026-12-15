@@ -19,7 +19,7 @@ tamis looks for the password in this order:
    answer in memory.
 
 On a headless Linux server there is usually no keychain. Run tamis as a
-[systemd service](../running-as-a-service/) with an encrypted credential
+[systemd service](running-as-a-service.md) with an encrypted credential
 instead:
 
 ```sh

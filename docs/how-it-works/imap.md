@@ -98,4 +98,4 @@ in a training folder, or mail the watchers missed waits to be seen.
 - Other actors (a server filter, a mail client's rules) move mail too; tamis
   treats anything it didn't file as theirs.
 - iCloud advertises `CONDSTORE`/`QRESYNC` but has been unreliable with them and
-  lacks `MOVE`; see [design.md](../../how-it-works/design/).
+  lacks `MOVE`; see [design.md](design.md).

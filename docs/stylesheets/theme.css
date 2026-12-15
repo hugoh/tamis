@@ -1,0 +1,16 @@
+/* The landing page's daisyUI light and dark themes (see site/index.html), so
+   the two sites look like one. */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: oklch(25.33% 0.016 252.42);
+  --md-primary-fg-color: oklch(23.26% 0.014 253.1);
+  --md-typeset-a-color: oklch(82% 0.1 277);
+  --md-accent-fg-color: oklch(70% 0.18 277);
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: oklch(98% 0 0);
+  --md-primary-bg-color: oklch(21% 0.006 285.885);
+  --md-primary-bg-color--light: oklch(21% 0.006 285.885 / 70%);
+  --md-typeset-a-color: oklch(45% 0.24 277.023);
+  --md-accent-fg-color: oklch(58% 0.233 277.117);
+}

@@ -6,7 +6,7 @@
 "npm:daisyui" = "5.8.3"
 "npm:htmx.org" = "2.0.11"
 "npm:pagefind" = "1.5.2"
-"npm:playwright" = "1.65.2"
+"npm:playwright" = "1.66.0"
 # Runs Zensical for the documentation site.
 uv = "0.13.13"
 

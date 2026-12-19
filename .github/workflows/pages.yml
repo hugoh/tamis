@@ -46,7 +46,7 @@ jobs:
               - mise-tasks/site/**
               - .github/workflows/pages.yml
       - if: github.event_name != 'pull_request' || steps.filter.outputs.site == 'true'
-        uses: hugoh/gh-workflows/setup@ebb9b6b027f2eb51200d461479b89325b88fe560 # v1.43.1
+        uses: hugoh/gh-workflows/setup@7a371c53cc10e1318ddf78bff03be5e6923530df # v1.45.1
         with:
           fetch-depth: "1"
       - if: github.event_name != 'pull_request' || steps.filter.outputs.site == 'true'

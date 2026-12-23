@@ -22,8 +22,10 @@ env:
 jobs:
   # A path-filtered workflow posts no check on unrelated PRs, so it can't be a
   # required context. Filtering by step instead reports `site-build` as passing
-  # without paying for a second runner.
-  site-build:
+  # without paying for a second runner. The `-gate` key is what marks it as a
+  # required check; the name keeps the check called `site-build`.
+  site-gate:
+    name: site-build
     timeout-minutes: 15
     runs-on: ubuntu-latest
     permissions:
@@ -67,7 +69,7 @@ jobs:
           path: target/site
 
   deploy:
-    needs: site-build
+    needs: site-gate
     if: github.event_name != 'pull_request'
     timeout-minutes: 5
     runs-on: ubuntu-latest

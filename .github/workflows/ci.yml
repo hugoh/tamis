@@ -35,6 +35,32 @@ env:
   CARGO_BUILD_WARNINGS: warn
 
 jobs:
+  # A PR that only touches lint tools skips the tests. rust-tools' template keeps those
+  # tools in lint.toml, apart from the ones in mise.toml that build and test.
+  changes:
+    timeout-minutes: 2
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      code: ${{ github.event_name != 'pull_request' || steps.filter.outputs.code }}
+    steps:
+      - id: filter
+        if: github.event_name == 'pull_request'
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          predicate-quantifier: every
+          filters: |
+            code:
+              - '**'
+              - '!hk.pkl'
+              - '!.config/mise/conf.d/lint.toml'
+              - '!.{gitleaks,rumdl,ryl,typos}.toml'
+              - '!biome.jsonc'
+              - '!.copier-answers.yml'
+              - '!.renovaterc.json'
+              - '!.github/workflows/semantic-pr.yml'
+
   hk:
     uses: hugoh/rust-tools/.github/workflows/rust-hk.yml@4ad7b2cb6c628b5746268a8937d6d52d058c1127 # v0.6.5
     permissions:
@@ -45,6 +71,8 @@ jobs:
       prebuild: true
 
   test:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     uses: hugoh/rust-tools/.github/workflows/rust-test.yml@4ad7b2cb6c628b5746268a8937d6d52d058c1127 # v0.6.5
     permissions:
       actions: read
@@ -56,6 +84,8 @@ jobs:
   # CPUs from the coverage run's timing-sensitive Dovecot tests when run beside
   # them, and would add its whole build and run time when run after them.
   e2e:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     timeout-minutes: 15
     runs-on: ubuntu-latest
     permissions:
@@ -78,7 +108,7 @@ jobs:
   # pipeline waits on. cross.yml and pages.yml are separate workflows with their own.
   ci-gate:
     if: always()
-    needs: [hk, test, e2e]
+    needs: [changes, hk, test, e2e]
     timeout-minutes: 2
     runs-on: ubuntu-latest
     permissions: {}
@@ -86,6 +116,7 @@ jobs:
       - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
         with:
           jobs: ${{ toJSON(needs) }}
+          allowed-skips: test, e2e
 
   release:
     needs: ci-gate

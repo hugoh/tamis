@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
-_commit: v0.6.4
+_commit: v0.9.0
 _src_path: https://github.com/hugoh/rust-tools.git
 build_extra_sources:
 - web/static/vendor/*
@@ -18,5 +18,3 @@ toolchain_targets:
 - aarch64-unknown-linux-gnu
 - aarch64-apple-darwin
 
-
-#copier updated

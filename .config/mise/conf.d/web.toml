@@ -8,7 +8,7 @@
 "npm:pagefind" = "1.6.0"
 "npm:playwright" = "1.66.1"
 # Runs Zensical for the documentation site.
-uv = "0.13.14"
+uv = "0.14.0"
 
 # Tasks that run where mise is not on PATH (systemd-run, cron) cannot call it by
 # name, and mise exports no variable that names itself: give the build one.

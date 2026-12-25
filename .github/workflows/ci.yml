@@ -94,7 +94,7 @@ jobs:
       # The runner's own Chrome: no browser download.
       TAMIS_E2E_CHANNEL: chrome
     steps:
-      - uses: hugoh/gh-workflows/setup@75eff30b36c81ff24656d7fe7513054f32bd837e # v1.54.1
+      - uses: hugoh/gh-workflows/setup@2bf078cbf2e300c77f1081c0567a6402904c003a # v1.55.0
         with:
           fetch-depth: "1"
       - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2

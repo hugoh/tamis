@@ -65,7 +65,7 @@ jobs:
     env:
       MISE_ENV: release,package
     steps:
-      - uses: hugoh/gh-workflows/setup@2bf078cbf2e300c77f1081c0567a6402904c003a # v1.55.0
+      - uses: hugoh/gh-workflows/setup@c848de5d0a3b0d96e2bf79db1baa24854f8486c5 # v1.56.0
         with:
           fetch-depth: "1"
       - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2

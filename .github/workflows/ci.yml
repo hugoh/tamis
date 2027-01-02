@@ -55,14 +55,14 @@ jobs:
               - '**'
               - '!hk.pkl'
               - '!.config/mise/conf.d/lint.toml'
-              - '!.{gitleaks,rumdl,ryl,typos}.toml'
+              - '!.{rumdl,ryl,typos}.toml'
               - '!biome.jsonc'
               - '!.copier-answers.yml'
               - '!.renovaterc.json'
               - '!.github/workflows/semantic-pr.yml'
 
   hk:
-    uses: hugoh/rust-tools/.github/workflows/rust-hk.yml@d64b9e7a51cff2757585a89850a79122d539231c # v0.10.2
+    uses: hugoh/rust-tools/.github/workflows/rust-hk.yml@53d1dfc1829423e7768854b0cfa8125c7965b14a # v0.10.4
     permissions:
       contents: read
       packages: read
@@ -73,7 +73,7 @@ jobs:
   test:
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    uses: hugoh/rust-tools/.github/workflows/rust-test.yml@d64b9e7a51cff2757585a89850a79122d539231c # v0.10.2
+    uses: hugoh/rust-tools/.github/workflows/rust-test.yml@53d1dfc1829423e7768854b0cfa8125c7965b14a # v0.10.4
     permissions:
       actions: read
       contents: read
@@ -94,7 +94,7 @@ jobs:
       # The runner's own Chrome: no browser download.
       TAMIS_E2E_CHANNEL: chrome
     steps:
-      - uses: hugoh/gh-workflows/setup@c5403d877306a7a5900786c61f2a9be50347ab08 # v1.58.2
+      - uses: hugoh/gh-workflows/setup@604384c62d85740168d7f96628d99eb33357367f # v1.58.3
         with:
           fetch-depth: "1"
       - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
@@ -121,7 +121,7 @@ jobs:
   release:
     needs: ci-gate
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    uses: hugoh/rust-tools/.github/workflows/rust-release.yml@d64b9e7a51cff2757585a89850a79122d539231c # v0.10.2
+    uses: hugoh/rust-tools/.github/workflows/rust-release.yml@53d1dfc1829423e7768854b0cfa8125c7965b14a # v0.10.4
     permissions:
       contents: write
       id-token: write
